@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花新檔案室｜新店花園新城社區記憶：提案草案</title>
+<style>
+  :root {
+    --paper: #f5f2e9;
+    --card: #fbfaf5;
+    --ink: #22302a;
+    --soft: #56655d;
+    --line: #d9d3c2;
+    --moss: #3d6a4d;
+    --moss-soft: #e3ebdf;
+    --clay: #a4552f;
+    --clay-soft: #f3e4d8;
+    --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+    --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #171d1a; --card: #1e2622; --ink: #e6e9e2; --soft: #a3aea6;
+      --line: #36413a; --moss: #8fc19f; --moss-soft: #24332a;
+      --clay: #e0a07c; --clay-soft: #3a2a20;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.4rem 6rem; }
+  header.cover { padding: 5.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+  .kicker { font-size: .82rem; letter-spacing: .28em; color: var(--moss); margin: 0 0 1.4rem; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.15; margin: 0; letter-spacing: .04em; }
+  .sub { font-family: var(--serif); font-size: 1.25rem; color: var(--soft); margin: .8rem 0 0; }
+  .meta { margin-top: 2.2rem; font-size: .88rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.35; margin: 4.5rem 0 1.2rem; padding-top: 1.2rem; border-top: 3px solid var(--ink); }
+  h2 .no { display: block; font-family: var(--mono); font-size: .8rem; color: var(--moss); letter-spacing: .1em; margin-bottom: .3rem; }
+  h3 { font-family: var(--serif); font-size: 1.2rem; margin: 2.6rem 0 .6rem; }
+  p { margin: 0 0 1.1rem; }
+  a { color: var(--moss); text-underline-offset: .2em; }
+  ul, ol { padding-left: 1.4rem; margin: 0 0 1.2rem; }
+  li { margin-bottom: .45rem; }
+  strong { font-weight: 650; }
+  .lead { font-size: 1.08rem; }
+
+  .asks { margin: 2.5rem 0 0; display: grid; gap: .9rem; }
+  .ask { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--moss); padding: 1rem 1.2rem; border-radius: 4px; }
+  .ask b { display: block; font-family: var(--serif); font-size: 1.08rem; margin-bottom: .2rem; }
+  .ask span { color: var(--soft); font-size: .95rem; }
+
+  nav.toc { margin: 2.5rem 0 0; font-size: .95rem; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  nav.toc li { margin: 0; border-bottom: 1px solid var(--line); }
+  nav.toc a { display: flex; gap: 1rem; padding: .6rem 0; text-decoration: none; color: var(--ink); }
+  nav.toc a:hover { color: var(--moss); }
+  nav.toc i { font-style: normal; font-family: var(--mono); color: var(--moss); font-size: .85rem; padding-top: .1rem; }
+
+  .note { background: var(--moss-soft); border-radius: 4px; padding: 1rem 1.2rem; margin: 1.4rem 0; font-size: .95rem; }
+  .warn { background: var(--clay-soft); border-radius: 4px; padding: 1rem 1.2rem; margin: 1.4rem 0; font-size: .95rem; }
+  .warn b, .note b { font-family: var(--serif); }
+
+  .chart { margin: 1.6rem 0 .4rem; display: flex; align-items: flex-end; gap: 4px; height: 170px; border-bottom: 1px solid var(--ink); }
+  .chart div { flex: 1; background: var(--moss); border-radius: 2px 2px 0 0; position: relative; min-height: 3px; }
+  .chart div span { position: absolute; top: -1.5rem; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--soft); }
+  .years { display: flex; gap: 4px; font-family: var(--mono); font-size: .7rem; color: var(--soft); }
+  .years span { flex: 1; text-align: center; }
+  figcaption { font-size: .85rem; color: var(--soft); margin-top: .8rem; }
+  figure { margin: 2rem 0; }
+
+  .posts { list-style: none; padding: 0; margin: .4rem 0 1.6rem; border-top: 1px solid var(--line); }
+  .posts li { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: .9rem; align-items: baseline; padding: .65rem 0; margin: 0; border-bottom: 1px solid var(--line); }
+  .posts time { font-family: var(--mono); font-size: .8rem; color: var(--soft); }
+  .posts a { font-size: .85rem; white-space: nowrap; }
+  @media (max-width: 34rem) {
+    .posts li { grid-template-columns: 1fr; gap: .1rem; }
+  }
+
+  .tablewrap { overflow-x: auto; margin: 1.4rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.6; }
+  th, td { text-align: left; vertical-align: top; padding: .65rem .8rem; border-bottom: 1px solid var(--line); }
+  thead th { font-family: var(--serif); border-bottom: 2px solid var(--ink); white-space: nowrap; }
+  tbody th { font-weight: 600; width: 34%; }
+  .yes { color: var(--moss); font-weight: 650; }
+  .no-c { color: var(--clay); font-weight: 650; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 2.6rem; margin-bottom: .9rem; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .1rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--moss); color: var(--paper); font-family: var(--mono); font-size: .85rem; display: grid; place-items: center; }
+
+  .phases { display: grid; gap: 1rem; margin: 1.4rem 0; }
+  .phase { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.3rem; }
+  .phase h4 { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+  .phase h4 small { font-family: var(--mono); font-size: .78rem; color: var(--moss); font-weight: 400; }
+  .phase ul { margin: 0; }
+
+  footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .86rem; color: var(--soft); }
+  footer ul { padding-left: 1.2rem; }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    h2 { break-after: avoid; } .ask, .phase, table { break-inside: avoid; }
+    nav.toc { display: none; }
+  }
+
+  .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 46rem; margin: 0 auto; padding: 0 1.4rem; display: flex; align-items: stretch; gap: 1.2rem; }
+  .bar-title { font-family: var(--serif); font-weight: 700; font-size: .95rem; color: var(--ink); text-decoration: none; white-space: nowrap; padding: .7rem 0; }
+  .bar ol { list-style: none; margin: 0; padding: 0; display: flex; gap: .2rem; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .bar ol::-webkit-scrollbar { display: none; }
+  .bar li { margin: 0; flex: none; }
+  .bar li a { display: flex; align-items: baseline; gap: .4rem; height: 100%; padding: .7rem .6rem; font-size: .85rem; color: var(--soft); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .bar li a i { font-style: normal; font-family: var(--mono); font-size: .72rem; }
+  .bar li a:hover { color: var(--ink); }
+  .bar li a[aria-current="true"] { color: var(--ink); font-weight: 650; border-bottom-color: var(--moss); }
+  .bar li a[aria-current="true"] i { color: var(--moss); }
+  h2 { scroll-margin-top: 3.6rem; }
+  @media (max-width: 34rem) { .bar-title { display: none; } .bar-in { padding: 0 .8rem; } }
+  @media print { .bar { display: none; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="章節">
+  <div class="bar-in">
+    <a class="bar-title" href="#top">花新檔案室</a>
+    <ol>
+      <li><a href="#why"><i>01</i>為什麼要做</a></li>
+      <li><a href="#what"><i>02</i>花新檔案室</a></li>
+      <li><a href="#rules"><i>03</i>原則與爭議</a></li>
+      <li><a href="#limits"><i>04</i>限制與徵集</a></li>
+      <li><a href="#plan"><i>05</i>接下來的工作</a></li>
+    </ol>
+  </div>
+</nav>
+<main id="top">
+
+<header class="cover">
+  <p class="kicker">提案草案　徵求意見中</p>
+  <h1>花新檔案室</h1>
+  <p class="sub">新店花園新城社區記憶</p>
+  <div class="meta">
+    <span><b>日期</b>　2026 年 12 月 9 日</span>
+    <span><b>發起人</b>　Ddio</span>
+    <span><b>對象</b>　新舊社團的管理員與所有住戶</span>
+    <span><b>預定網址</b>　huaxin.garden</span>
+  </div>
+
+  <div class="asks">
+    <div class="ask"><b>一、請舊社團不要刪除，改用「暫停」</b><span>內容留在原地，誰都不能再發文留言，管理員之後不必再管。</span></div>
+    <div class="ask"><b>二、成立「花新檔案室」</b><span>把值得留的貼文整理成一個社區自己的檔案庫。整理用我們自己的話寫；原文在作者同意後才刊出。</span></div>
+    <div class="ask"><b>三、辦一場徵集：「一起來整理花園新城的記憶吧」</b><span>請住戶提交自己覺得該留下的貼文，並邀請作者公開自己寫的原文。</span></div>
+  </div>
+
+  <nav class="toc" aria-label="目錄">
+    <ol>
+      <li><a href="#why"><i>01</i>為什麼要做，舊社團裡有什麼</a></li>
+      <li><a href="#what"><i>02</i>可以做的事：花新檔案室</a></li>
+      <li><a href="#rules"><i>03</i>營運原則，以及怎麼處理爭議</a></li>
+      <li><a href="#limits"><i>04</i>目前方法的限制，為什麼需要徵集</a></li>
+      <li><a href="#plan"><i>05</i>接下來的工作</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<h2 id="why"><span class="no">01</span>為什麼要做，舊社團裡有什麼</h2>
+
+<p class="lead">臉書社團「花園新城」從 2014 年 10 月開到現在，約有 5,468 位成員。管理員在 2026 年 12 月 2 日公告，社團將在 12 月 31 日停用封存。</p>
+
+<p>管理員顧了這個社團十二年，想放下是很合理的事。這份提案想做的是：在不增加管理員任何負擔的前提下，讓這十二年的紀錄留得下來，並且找到一個尊重每位發文者的方式，把其中值得留的部分整理出來。</p>
+
+<p>花園新城是一個五十多年的老社區。媒體報導說它 1968 年開發，由建築師修澤蘭設計，是台灣最早依山勢而建的社區。這樣的地方，住戶彼此之間說過的話，本身就是很難再重建的地方史。</p>
+
+<h3>我先做了什麼</h3>
+<p>我用社團內的搜尋功能翻了三輪，列出 204 則我覺得值得留的貼文。每則只記日期、一行主題和互動數，<strong>沒有複製任何原文、留言或圖片</strong>。</p>
+
+<figure>
+  <div class="chart" role="img" aria-label="索引貼文的年份分布長條圖">
+    <div style="height:12.5%"><span>6</span></div>
+    <div style="height:33.3%"><span>16</span></div>
+    <div style="height:22.9%"><span>11</span></div>
+    <div style="height:6.3%"><span>3</span></div>
+    <div style="height:12.5%"><span>6</span></div>
+    <div style="height:20.8%"><span>10</span></div>
+    <div style="height:14.6%"><span>7</span></div>
+    <div style="height:37.5%"><span>18</span></div>
+    <div style="height:35.4%"><span>17</span></div>
+    <div style="height:100%"><span>48</span></div>
+    <div style="height:70.8%"><span>34</span></div>
+    <div style="height:39.6%"><span>19</span></div>
+    <div style="height:18.8%"><span>9</span></div>
+  </div>
+  <div class="years"><span>2014</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span></div>
+  <figcaption>已索引的 204 則貼文，依發文年份。2023 年最多，因為那年 12 月管委會改選前後，很多長住戶寫下了自己記得的社區歷史。數量少的年份是還沒仔細找，不代表那幾年沒有內容。</figcaption>
+</figure>
+
+<h3>哪些內容有趣、重要</h3>
+<p>下面每一類舉幾則例子。摘要是我用自己的話寫的，連結會帶你到原貼文。這裡不列發文者姓名，這也是檔案室的做法。</p>
+
+<p><strong>社區的來歷。</strong>長住戶寫的回顧、早年的照片、關於建築師的資料，很多是別處找不到的第一手記憶。</p>
+<ul class="posts">
+  <li><time>2023-10-13</time><span>一篇題為〈花園新城的故事〉的長文，是社團裡分享數最多的回顧之一</span><a href="https://www.facebook.com/groups/725802724167214/posts/6932862810127810/">原貼文 ↗</a></li>
+  <li><time>2023-03-09</time><span>社區早年的黑白老照片</span><a href="https://www.facebook.com/groups/725802724167214/posts/6199420310138734/">原貼文 ↗</a></li>
+  <li><time>2024-11-10</time><span>1970 年代的舊照：當年的游泳池、摩天輪等設施</span><a href="https://www.facebook.com/groups/725802724167214/posts/8902869516460453/">原貼文 ↗</a></li>
+  <li><time>2020-04-01</time><span>〈桃李不言　下自成蹊〉：1990 年代關於桃李館的一篇專訪</span><a href="https://www.facebook.com/groups/725802724167214/posts/2995910617156402/">原貼文 ↗</a></li>
+  <li><time>2019-11-11</time><span>推薦一本關於修澤蘭建築師的書</span><a href="https://www.facebook.com/groups/725802724167214/posts/2691151650965635/">原貼文 ↗</a></li>
+  <li><time>2025-04-26</time><span>「遇見修澤蘭：走讀花園新城」活動加開場次</span><a href="https://www.facebook.com/groups/725802724167214/posts/9870726356341426/">原貼文 ↗</a></li>
+</ul>
+
+<p><strong>住在這裡需要知道的事。</strong>道路、水、土地這些基礎問題，有住戶花時間查資料、畫圖、整理給大家看。這些是新住戶最需要、也最難自己拼湊出來的知識。</p>
+<ul class="posts">
+  <li><time>2021-09-16</time><span>住戶自製的社區道路地圖，作者聲明任何人都可以下載修改</span><a href="https://www.facebook.com/groups/725802724167214/posts/4552657198148395/">原貼文 ↗</a></li>
+  <li><time>2022-12-13</time><span>社區的雨水溝和污水管怎麼分流、排到哪裡</span><a href="https://www.facebook.com/groups/725802724167214/posts/5933483406732427/">原貼文 ↗</a></li>
+  <li><time>2023-12-15</time><span>花園新城的都市計畫圖：公園、遊戲場、綠地各在哪裡</span><a href="https://www.facebook.com/groups/725802724167214/posts/7167673543313401/">原貼文 ↗</a></li>
+  <li><time>2023-12-13</time><span>十幾年前評估自來水上山路線的經過</span><a href="https://www.facebook.com/groups/725802724167214/posts/7159333064147449/">原貼文 ↗</a></li>
+  <li><time>2022-08-13</time><span>舊的簡易自來水取水設施現在是什麼狀況</span><a href="https://www.facebook.com/groups/725802724167214/posts/5573401966073908/">原貼文 ↗</a></li>
+  <li><time>2023-12-09</time><span>介紹一篇研究花園新城供水爭議的論文</span><a href="https://www.facebook.com/groups/725802724167214/posts/7147307962016626/">原貼文 ↗</a></li>
+</ul>
+
+<p><strong>山裡的鄰居。</strong>穿山甲、藍鵲、蛇、鼬獾。住戶的目擊紀錄累積起來，就是這座山十二年的生態觀察。</p>
+<ul class="posts">
+  <li><time>2021-10-18</time><span>社區裡發現穿山甲，提醒大家開車慢一點</span><a href="https://www.facebook.com/groups/725802724167214/posts/4654231034657677/">原貼文 ↗</a></li>
+  <li><time>2025-05-18</time><span>一隻藍鵲呱呱叫，引來十來隻家族成員聚在階梯旁</span><a href="https://www.facebook.com/groups/725802724167214/posts/10053434848070575/">原貼文 ↗</a></li>
+  <li><time>2022-01-10</time><span>和鄰居一起在社區裡散步賞鳥的紀錄</span><a href="https://www.facebook.com/groups/725802724167214/posts/4940037242743720/">原貼文 ↗</a></li>
+  <li><time>2023-08-24</time><span>新店淺山有哪些野生動物：自動相機的調查資料</span><a href="https://www.facebook.com/groups/725802724167214/posts/6745660622181364/">原貼文 ↗</a></li>
+</ul>
+
+<p><strong>人與活動。</strong>花蟲季、花城夢想會、一塊樂土，還有圓環邊每天見面的人。</p>
+<ul class="posts">
+  <li><time>2021-10-17</time><span>寫圓環賣菜的夫婦，在社區服務了十多年</span><a href="https://www.facebook.com/groups/725802724167214/posts/4650395738374540/">原貼文 ↗</a></li>
+  <li><time>2024-04-22</time><span>花蟲季開始前，寫給鄰居的中英文邀請</span><a href="https://www.facebook.com/groups/725802724167214/posts/7681788231901927/">原貼文 ↗</a></li>
+  <li><time>2018-10-11</time><span>花城夢想會第三場：新城長大的青年回來分享</span><a href="https://www.facebook.com/groups/725802724167214/posts/2057436161003857/">原貼文 ↗</a></li>
+</ul>
+
+<p><strong>日常。</strong>這一類最不起眼，也最容易消失。</p>
+<ul class="posts">
+  <li><time>2026-07-10</time><span>等不到公車，被路過的鄰居載了一程</span><a href="https://www.facebook.com/groups/725802724167214/posts/27715254491462005/">原貼文 ↗</a></li>
+</ul>
+
+<p>此外還有兩段很密集的公共討論：2016 年 8 月關於簡易自來水的爭論，一週內六則貼文、兩百多則留言；以及 2023 年 12 月管委會改選前後兩週的大量發言。這些內容有不同立場，也提到具體的人，怎麼處理請看<a href="#rules">第三節</a>。</p>
+
+<h3>需要舊社團管理員做的事：用「暫停」，不要「刪除」</h3>
+
+<p>公告寫的是「停用封存」。臉書的官方說明寫明，<strong>「封存社團」這個功能已經不再提供</strong>，現在管理員有兩個選擇：暫停，或刪除。兩者差很多。</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th></th><th>暫停社團</th><th>刪除社團</th></tr></thead>
+  <tbody>
+    <tr><th>舊貼文還看得到嗎</th><td class="yes">看得到，連結照常有效</td><td class="no-c">全部消失</td></tr>
+    <tr><th>可以反悔嗎</th><td class="yes">可以，隨時恢復</td><td class="no-c">不可以</td></tr>
+    <tr><th>還能發文、留言、按心情嗎</th><td>所有人都不能，包括管理員</td><td>不能</td></tr>
+    <tr><th>新成員能加入嗎</th><td>不能</td><td>不能</td></tr>
+    <tr><th>搜尋得到社團嗎</th><td>可以</td><td>不可以</td></tr>
+    <tr><th>成員能做什麼</th><td>看舊內容、刪除自己的貼文和留言、退出社團</td><td>什麼都不能</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:.86rem;color:var(--soft)">整理自臉書使用說明〈<a href="https://www.facebook.com/help/1754012771545090/">暫停和刪除所管理 Facebook 社團的差異</a>〉與〈<a href="https://www.facebook.com/help/199910818439946/">暫停您管理的 Facebook 社團</a>〉，2026 年 12 月 9 日查閱。</p>
+
+<div class="note">
+  <b>暫停之後，管理員需要做什麼？</b><br>
+  不需要做任何事。暫停後沒有新貼文、新留言，也沒有新的加入申請，所以沒有東西要審、要回、要處理。社團頂端會自動出現一則說明，告訴大家活動已暫停。
+</div>
+
+<p>操作只要一次，在電腦上是這樣：</p>
+<ol class="steps">
+  <li>進入社團，點封面相片下方的「⋯」，選「暫停社團」。</li>
+  <li>選一個原因，按兩次「繼續」。</li>
+  <li>可以寫一則公告，例如告訴大家新社團在哪裡。</li>
+  <li>系統會問要不要排定自動恢復的時間。<strong>請不要排定</strong>，社團就會一直停在暫停狀態。</li>
+  <li>按「暫停社團」。</li>
+</ol>
+
+<div class="warn">
+  <b>幾件還不確定的事</b>
+  <ul style="margin:.5rem 0 0">
+    <li>官方說明把自動恢復時間寫成「可以選擇」的步驟，所以不排定應該就是無限期暫停。這一點我沒有辦法自己實測，請管理員在操作時看一下畫面上的說明。</li>
+    <li>暫停期間，成員仍然可以刪除自己的貼文。內容會留下多少，最終還是每位作者自己決定。</li>
+    <li>如果管理員日後退出社團或帳號停用，社團會變成什麼狀態，官方說明沒有寫。最保險的做法是管理員留在社團裡，但什麼都不必做。</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="what"><span class="no">02</span>可以做的事：花新檔案室</h2>
+
+<p class="lead">「花新」是住戶平常對花園新城的叫法。花新檔案室是一個網站：把舊社團裡值得留的貼文依主題整理、寫成說明並附上連結，讓現在和以後的住戶都查得到。作者願意的話，原文也可以收進來。</p>
+
+<p>它是檔案庫加上策展，不是雜誌，也不是另一個論壇。沒有編輯部定期出刊，主體是住戶自己寫過的東西；策展只是把相關的貼文放在一起，加上必要的背景說明。</p>
+
+<h3>為什麼不直接把舊社團整個備份下來</h3>
+<ul>
+  <li><strong>原文是作者自己的。</strong>每則貼文的文字和照片，著作權屬於寫的人。管理員和我都沒有權利代替大家決定公開轉載。</li>
+  <li><strong>很多人當初只是寫給鄰居看。</strong>舊社團的規則本身就寫了「請勿四處張揚社團討論的內容」。原文被整篇搬到別處，多數人會不舒服。</li>
+  <li><strong>臉書的條款禁止用程式大量抓取。</strong></li>
+</ul>
+<p>所以做法分成兩層：</p>
+<ul>
+  <li><strong>整理，不需要作者同意。</strong>記下「哪一天、有一則貼文談了什麼」，用我們自己的話寫成說明，再附上原貼文的連結。這樣沒有複製任何人的文字，不涉及著作權，也是任何人讀完一篇文章後都可以做的事。</li>
+  <li><strong>原文，要作者同意。</strong>完整的文字和照片，只有在作者本人同意之後才會出現在檔案室。</li>
+</ul>
+
+<h3>一則貼文在檔案室裡的兩種樣子</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th></th><th>檔案室怎麼呈現</th><th>需要作者同意嗎</th></tr></thead>
+  <tbody>
+    <tr><th>整理</th><td>用檔案室自己的話寫的主題說明，加上通往原貼文的連結。如果引用原文的短句，會清楚標示那是引用，並註明出處。</td><td>不需要</td></tr>
+    <tr><th>公開原文</th><td>完整原文和圖片。原文由作者自己貼上、圖片由作者自己上傳，網站不會去臉書抓。</td><td>需要</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong>整理的部分盡量不出現人名。</strong>說明寫的是事情，不是誰說了什麼。</li>
+  <li><strong>只授權自己寫的：</strong>作者同意的是自己的貼文和自己的留言，不包括別人在底下的留言。</li>
+  <li><strong>不想被收錄也可以說。</strong>整理雖然不需要同意，但作者如果不希望自己的貼文被列出來，可以提出，會照下架的程序處理。</li>
+</ul>
+
+<h3>文字怎麼授權</h3>
+<p>目標是讓大家安心，同時讓這些內容以後搬家、重新整理、印成冊子時，不必再一個一個問。</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>內容</th><th>授權方式</th></tr></thead>
+  <tbody>
+    <tr><th>在網站上新寫的文字</th><td>提交者寫的說明、其他人的補充、檔案室的整理文字，一律以<strong>創用 CC 姓名標示－非商業性－相同方式分享 4.0 國際（CC BY-NC-SA 4.0）</strong>釋出。填寫時就會請你同意。意思是：任何人都可以轉載和改寫，但要標示出處、不能拿去營利，而且改寫後的成果也要用同樣的條件開放。</td></tr>
+    <tr><th>作者貼上的原文</th><td>由作者二選一：<br><strong>只在這裡刊出。</strong>授權給發起人 Ddio，只用在徵集網站和花新檔案室。隨時可以撤回，撤回後就移除。<br><strong>以 CC BY-NC-SA 4.0 釋出。</strong>方便流傳和日後重製。但這種授權放出去就收不回來：之後反悔，網站可以把原文拿掉，已經照授權拿去用的人仍可以繼續用。</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><strong>怎麼標示姓名由你決定：</strong>本名、暱稱，或統一標成「花新檔案室參與者」。</li>
+  <li><strong>授權只管著作權。</strong>內容裡如果有別人的個人資料，不會因為有授權就可以公開，仍照第三節的做法遮蔽。</li>
+</ul>
+
+<h3>之後還能長成什麼</h3>
+<ul>
+  <li><strong>不限臉書。</strong>部落格文章、新聞報導、老照片、影片也可以收。</li>
+  <li><strong>持續收件。</strong>年底的徵集結束後，可以固定從新社團邀請值得留的貼文進檔案室，例如每個月開一則推薦串，讓住戶自己提名。</li>
+  <li><strong>社區共筆。</strong>資料夠多之後，可以考慮開放大家一起寫條目，像一個花園新城的維基。</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="rules"><span class="no">03</span>營運原則，以及怎麼處理爭議</h2>
+
+<h3>四個原則</h3>
+<ol>
+  <li><strong>整理不搬原文，原文要作者同意。</strong>說明用我們自己的話寫；完整的文字和照片只在作者本人同意後出現。</li>
+  <li><strong>低度管理。</strong>和新社團一樣，不預設誰對誰錯，有不同意見是正常的。</li>
+  <li><strong>過程透明。</strong>任何下架、遮蔽、退回，都公開記下做了什麼、為什麼。</li>
+  <li><strong>保護沒有發言機會的人。</strong>被貼文提到的第三人，權益優先於內容的完整。</li>
+</ol>
+
+<h3>兩個階段，標準不同</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th></th><th>徵集網站</th><th>花新檔案室</th></tr></thead>
+  <tbody>
+    <tr><th>放什麼</th><td>住戶提交的貼文連結、提交者自己的說明、其他人的補充</td><td>整理過的社區紀錄與專題</td></tr>
+    <tr><th>怎麼呈現</th><td>如實呈現。提交者怎麼寫就怎麼登，別人可以補充不同的說法</td><td>盡量不出現人名；重點放在事情本身</td></tr>
+    <tr><th>審核</th><td>不逐筆事前審查。沒有確認身分的人提交的內容，會先經過一次檢查以擋掉垃圾訊息</td><td>所有說明和摘要文字，上線前都由人讀過、負責；編修過程留下公開紀錄</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>有爭議的議題怎麼辦</h3>
+<p>自來水、產權、管理費、管委會選舉，這些是社區歷史裡最重要的部分，不應該因為有爭議就跳過。做法是：</p>
+<ul>
+  <li><strong>記錄「發生過這場討論」，不替任何一方下結論。</strong>檔案室會寫當時大家在爭什麼、各方關心什麼、後來怎麼發展，並盡量讓不同立場的貼文並列。</li>
+  <li><strong>不轉述對個人的指控。</strong>原貼文如果點名批評某個人，檔案室的摘要只寫議題，不寫那些指控。想看原文的人可以點連結。</li>
+  <li><strong>歡迎補充和更正。</strong>任何人覺得某段說明不完整或不公平，都可以加上自己的補充。</li>
+</ul>
+
+<h3>下架與遮蔽</h3>
+<p>個人資料、個人狀況、對特定人的指控，這些和著作權是兩回事。即使檔案室只用自己的話整理、完全沒有引用原文，下面的做法一樣適用。</p>
+<ul>
+  <li><strong>被提到的人可以要求下架。</strong>收到請求會先下架或遮蔽，再討論怎麼處理。</li>
+  <li><strong>固定會遮蔽的資訊：</strong>電話、地址、車牌、他人的病情與家庭狀況、未成年人的姓名與可辨識的照片。即使作者同意公開原文，這些仍會遮掉。</li>
+  <li><strong>每次處理都會留下公開紀錄。</strong></li>
+</ul>
+
+<h3>誰來審，規則怎麼定</h3>
+<p>由 Ddio 發起，以個人名義營運，並承擔授權關係上的責任；也會邀請新社團的建立者一起參與。</p>
+<p>檔案室的說明文字一開始由 Ddio 審核，歡迎任何住戶加入。運作方式參照維基百科：</p>
+<ul>
+  <li><strong>規則由參與的人一起定。</strong>一開始先用這份提案裡的原則，之後怎麼修改，由實際參與整理的人討論決定。</li>
+  <li><strong>討論和編修都留下紀錄。</strong>誰在什麼時候改了哪一段、為什麼改，都查得到。</li>
+  <li><strong>有超級管理員，可以暫時鎖住編輯。</strong>遇到編輯爭執或有人惡意破壞時，先鎖住頁面讓大家冷靜討論。鎖定是暫時的，每次都公開說明原因。初期由 Ddio 擔任。</li>
+  <li><strong>兩件事不開放共同編輯。</strong>作者授權公開的原文，只有作者本人能改或撤回；為了保護個人資料而遮蔽或下架的內容，會連同編修紀錄一起移除，不會留在歷史版本裡。</li>
+</ul>
+
+<div class="warn">
+  <b>法律上的提醒</b><br>
+  授權條款、個人資料的告知方式、撤回與下架的程序，在正式上線前會由發起人安排法律專業審核。這份提案裡關於著作權和個資的說明是我們自己的理解，不是法律意見。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="limits"><span class="no">04</span>目前方法的限制，為什麼需要徵集</h2>
+
+<p class="lead">第一節那 204 則，是一個人用搜尋翻出來的。它能說明「這裡有值得留的東西」，但不能當成最後的選集。</p>
+
+<h3>這份索引哪裡不足</h3>
+<ul>
+  <li><strong>偏向有名字的大議題。</strong>用關鍵字搜尋，只找得到包含那個詞的貼文。「今天停電了」「誰家的貓」這種日常短文沒有固定用詞，幾乎搜不到。</li>
+  <li><strong>偏向吵得兇的和寫得長的。</strong>互動數高的多半是爭論和長文，安靜但有用的貼文容易被漏掉。</li>
+  <li><strong>偏向少數常發文的人。</strong>一般住戶偶爾寫的一則好貼文，很難被翻到。</li>
+  <li><strong>留言和圖片完全沒碰到。</strong>臉書的搜尋不搜留言，而很多在地知識其實藏在留言串裡。</li>
+  <li><strong>早期的內容很薄。</strong>2014 年有些貼文已經無法查看。</li>
+  <li><strong>只有索引。</strong>沒有原文，多數也沒有連結；要找回某一則，得用日期和關鍵字再搜一次。</li>
+</ul>
+
+<h3>為什麼不能靠技術解決</h3>
+<ul>
+  <li><strong>不能大量自動抓取。</strong>這違反臉書的條款，也等於沒問過作者就複製。</li>
+  <li><strong>就算抓，也抓不到什麼。</strong>我們實測過：不登入只能看到一則貼文的標題和開頭大約兩百字，看不到作者、日期、留言和完整內容。</li>
+  <li><strong>最根本的是：</strong>哪一則貼文重要，只有住在這裡的人知道。</li>
+</ul>
+
+<h3>所以要辦徵集：「一起來整理花園新城的記憶吧」</h3>
+<p>請住戶到徵集網站（預定網址 collect.huaxin.garden），提交自己覺得該留下的貼文。這件事有三個目的：</p>
+<ol>
+  <li><strong>找到搜尋找不到的內容。</strong>每個人記得的貼文都不一樣。</li>
+  <li><strong>邀請作者公開原文。</strong>整理只能留下「談了什麼」，原文才留得住當時的語氣和細節。由認識的鄰居去邀請，比陌生人一則一則去問有效得多。</li>
+  <li><strong>讓保存變成社區自己的事。</strong></li>
+</ol>
+
+<h3>徵集怎麼進行</h3>
+<ol class="steps">
+  <li><strong>貼上連結。</strong>把舊社團貼文的連結貼到徵集網站。相關的幾則可以放成一組。</li>
+  <li><strong>寫幾句話。</strong>說說為什麼覺得該留、當時是什麼情況。你寫的這段說明會以 CC BY-NC-SA 4.0 釋出。</li>
+  <li><strong>作者決定要不要公開原文。</strong>如果貼文是你寫的，可以選擇公開原文，把文字貼上來，並選擇只在這裡刊出或以 CC BY-NC-SA 4.0 釋出；如果是別人寫的，把頁面傳給他，請他來決定。作者沒有來，這則貼文就只以整理的形式留下。</li>
+  <li><strong>確認身分，一人一次。</strong>用臉書登入徵集網站，網站會給一組代碼；用同一個帳號到新社團的活動貼文底下，留言貼上這組代碼。這樣就能確認「來授權的人」和「當初發文的人」是同一個帳號。</li>
+</ol>
+<p>只想提交貼文、不公開任何原文的人，不需要確認身分。整個過程不會在舊社團的貼文底下留言，不打擾原本的內容。</p>
+
+<h3>活動文案（草稿）</h3>
+<div class="note" style="font-family:var(--serif);font-size:1.02rem;line-height:2">
+  <b style="font-size:1.15rem">一起來整理花園新城的記憶吧</b><br>
+  臉書社團要搬新家了。<br>
+  舊的「花園新城」社團陪了大家十二年，年底就要停下來。搬家的時候，總會翻出一些捨不得丟的東西：一張老照片、一篇寫社區來歷的長文、某次颱風過後大家互相報路況的貼文。<br>
+  趁這個機會，一起來整理吧。<br>
+  想到哪一則貼文值得留下，把連結貼上來，寫兩句為什麼。如果那是你自己寫的，也歡迎把原文一起放進來。<br>
+  整理好的東西會收進「花新檔案室」，留給現在和以後住在這裡的人。
+</div>
+
+<!-- ============================================================ -->
+<h2 id="plan"><span class="no">05</span>接下來的工作</h2>
+
+<p>以下時程是暫定的，會依照和兩位管理員討論的結果調整。</p>
+
+<div class="phases">
+  <div class="phase">
+    <h4>先談、先保住 <small>2026 年 12 月，年底前</small></h4>
+    <ul>
+      <li>把這份提案交給舊社團管理員和新社團建立者，聽取意見。</li>
+      <li>確認舊社團在 12 月 31 日採用「暫停」。</li>
+      <li>在兩個社團公告這個計畫，並提醒大家可以用臉書的「下載你的資訊」備份自己寫過的東西。</li>
+      <li>擬出授權條款和徵集說明的草稿，由發起人安排法律專業審核。</li>
+      <li>完成徵集網站的最小版本：提交、補充、身分確認、原文授權、公開的管理紀錄。</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h4>徵集 <small>2027 年 1 月至 2 月</small></h4>
+    <ul>
+      <li>條款審核完成後，徵集網站上線。</li>
+      <li>在新社團開一則活動貼文，說明怎麼參加，也作為確認身分的地方。</li>
+      <li>邀請第一節提到的那些貼文的作者，以及任何想參與的住戶。</li>
+      <li>定期公布進度：收到多少組、多少位作者公開了原文。</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h4>整理與開放 <small>2027 年 3 月起</small></h4>
+    <ul>
+      <li>把徵集到的貼文整理成第一批專題，連同已授權的原文，花新檔案室上線。</li>
+      <li>建立固定的收件方式，持續從新社團邀請貼文。</li>
+      <li>視內容的量，評估是否開放共筆。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>需要大家幫忙的地方</h3>
+<div class="tablewrap">
+<table>
+  <tbody>
+    <tr><th>舊社團管理員</th><td>年底用「暫停」取代刪除；暫停時在公告裡提一下新社團和這個計畫。之後不需要再做任何事。</td></tr>
+    <tr><th>新社團管理員</th><td>同意在新社團開一則活動貼文並置頂。</td></tr>
+    <tr><th>寫過貼文的住戶</th><td>決定要不要公開自己的原文；不希望被收錄的，也請告訴我們。</td></tr>
+    <tr><th>所有住戶</th><td>提交你記得的好貼文；看到說明寫得不對的地方，幫忙補充。</td></tr>
+    <tr><th>願意多出一點力的人</th><td>加入檔案室的整理和審核，一起討論規則。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>還沒決定的事</h3>
+<ul>
+  <li>如果舊社團最後仍決定刪除，徵集就必須趕在 12 月 31 日前收完連結，時程會整個提前。</li>
+</ul>
+
+<footer>
+  <p>這是一份草案，歡迎任何意見。</p>
+  <p>資料來源：</p>
+  <ul>
+    <li>臉書使用說明：<a href="https://www.facebook.com/help/1754012771545090/">暫停和刪除所管理 Facebook 社團的差異</a>、<a href="https://www.facebook.com/help/199910818439946/">暫停您管理的 Facebook 社團</a></li>
+    <li>社區背景：<a href="https://www.businesstoday.com.tw/article/category/80409/post/200806050032/">今周刊</a>、<a href="https://www.nownews.com/news/6702587">NOWnews</a> 的報導。「台灣最早依山而建的社區」是報導中的說法。</li>
+    <li>舊社團：<a href="https://www.facebook.com/groups/725802724167214/">花園新城</a>。成員數與公告日期為 2026 年 12 月 9 日所見。</li>
+  </ul>
+</footer>
+
+</main>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.bar li a')];
+  const heads = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  let current = -1;
+  const update = () => {
+    const line = 90; // 視窗頂端往下一點，標題越過這條線就算進入該節
+    let idx = -1;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = heads.length - 1;
+    if (idx === current) return;
+    current = idx;
+    links.forEach((a, i) => {
+      if (i === idx) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+      else a.removeAttribute('aria-current');
+    });
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
