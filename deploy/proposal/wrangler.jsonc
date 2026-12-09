@@ -1,8 +1,9 @@
 {
   // Serves the static proposal page at the apex domain until the archive site exists.
   "name": "huaxin-proposal",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "../../proposal" },
+  "assets": { "directory": "../../proposal", "binding": "ASSETS", "run_worker_first": true },
   "routes": [{ "pattern": "huaxin.garden", "custom_domain": true }],
   "workers_dev": false
 }
